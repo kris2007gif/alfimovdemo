@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F2EC">
+  <meta name="description" content="Алфимов Мебель — кухни и корпусная мебель на заказ с бесплатным 3D-проектом. Орёл, Курск, Тула, Москва.">
+  <title>Алфимов Мебель — кухни и корпусная мебель на заказ</title>
+  <style>
+    :root {
+      --bg: #F5F2EC;
+      --paper: #FFFFFF;
+      --ink: #1B1D1C;
+      --muted: #5D625F;
+      --line: #E2DDD3;
+      --accent: #8F5B38;
+      --accent-dark: #704329;
+      --soft: #EEE7DE;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius: 18px;
+      --shadow: 0 16px 42px rgba(40, 32, 24, .07);
+    }
+
+    * { box-sizing: border-box; min-width: 0; }
+    html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+    textarea:focus-visible { outline: 3px solid rgba(143, 91, 56, .38); outline-offset: 3px; }
+    img, svg { max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      color: var(--accent); font-size: .75rem; font-weight: 800;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.12; }
+    h1, h2, .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
+    h1 { max-width: 760px; margin: 18px 0; font-size: clamp(2.55rem, 6vw, 5.2rem); }
+    h2 { margin-bottom: 15px; font-size: clamp(2rem, 4vw, 3.25rem); }
+    h3 { margin-bottom: 9px; font-size: 1.2rem; }
+    .section { padding: 92px 0; }
+    .section-head { max-width: 710px; margin-bottom: 34px; }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+    .btn {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center;
+      gap: 9px; padding: 11px 20px; border: 1px solid var(--accent);
+      border-radius: 999px; background: var(--accent); color: #fff;
+      font-weight: 750; text-align: center; transition: background .2s, transform .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-1px); background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn.secondary:hover { background: var(--soft); border-color: var(--soft); }
+    .btn.small { min-height: 44px; padding: 8px 15px; font-size: .88rem; }
+    .btn:disabled { cursor: not-allowed; opacity: .48; transform: none; }
+    .site-header {
+      position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(226,221,211,.92);
+      background: rgba(245,242,236,.95); backdrop-filter: blur(15px);
+    }
+    .header-inner { display: flex; min-height: 76px; align-items: center; gap: 22px; }
+    .brand { white-space: nowrap; font-size: .91rem; font-weight: 900; letter-spacing: .11em; }
+    .brand span { display: block; margin-top: 2px; color: var(--accent); font-size: .56rem; letter-spacing: .27em; }
+    .nav { display: flex; align-items: center; gap: 22px; margin-left: auto; color: var(--muted); font-size: .88rem; }
+    .nav a:hover { color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 11px; }
+    .city-select {
+      min-height: 44px; padding: 8px 28px 8px 12px; border: 1px solid var(--line);
+      border-radius: 999px; background: transparent; color: var(--ink); font-size: .88rem;
+    }
+    .burger {
+      display: none; width: 44px; height: 44px; border: 1px solid var(--line);
+      border-radius: 50%; background: #fff; color: var(--ink); font-size: 1.15rem;
+    }
+
+    .hero { padding: 76px 0 62px; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 42px; }
+    .hero-copy > p { max-width: 600px; color: var(--muted); font-size: 1.1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 27px 0 28px; }
+    .rating {
+      display: inline-flex; min-height: 44px; align-items: center; gap: 9px;
+      padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px;
+      background: #fff; box-shadow: 0 5px 16px rgba(30,25,20,.04); font-size: .9rem;
+    }
+    .rating .star { color: var(--accent); font-size: 1.18rem; }
+    .proof-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; color: var(--muted); font-size: .9rem; }
+    .proof-row strong { color: var(--ink); }
+    .hero-art {
+      position: relative; display: grid; min-height: 420px; place-items: center; overflow: hidden;
+      padding: 24px; border-radius: 28px; background: #E9E1D6;
+    }
+    .hero-art::before {
+      position: absolute; top: -112px; right: -92px; width: 340px; height: 340px;
+      border: 1px solid rgba(143,91,56,.2); border-radius: 50%; content: "";
+    }
+    .hero-art svg { position: relative; z-index: 1; width: 100%; max-width: 530px; }
+    .art-note {
+      position: absolute; z-index: 2; bottom: 20px; left: 22px; padding: 10px 14px;
+      border-radius: 11px; background: rgba(255,255,255,.9); color: var(--muted); font-size: .8rem;
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 40px; }
+    .stat { padding: 16px 17px; border-top: 1px solid var(--line); }
+    .stat strong { display: block; color: var(--accent); font: 1.75rem var(--serif); font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: .8rem; }
+
+    .catalog-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 13px; }
+    .product-card {
+      display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line);
+      border-radius: var(--radius); background: var(--paper); transition: transform .2s, box-shadow .2s;
+    }
+    .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .product-visual { display: grid; height: 142px; place-items: center; padding: 16px; background: linear-gradient(145deg,#F0ECE5,#DDD1C3); }
+    .product-visual svg { width: 100%; height: 100%; }
+    .product-content { display: flex; flex: 1; flex-direction: column; padding: 17px; }
+    .product-content p { min-height: 47px; margin-bottom: 14px; color: var(--muted); font-size: .84rem; }
+    .product-content .btn { align-self: flex-start; margin-top: auto; }
+
+    .calculator-section { background: #EDE8E0; }
+    .calc-shell { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 17px; }
+    .panel {
+      padding: 25px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: #fff; box-shadow: 0 8px 25px rgba(40,32,24,.035);
+    }
+    .panel h3 { font: 500 1.45rem/1.15 var(--serif); }
+    .field { margin: 18px 0; }
+    .field label, .field-label { display: block; margin-bottom: 8px; font-size: .88rem; font-weight: 750; }
+    select, input:not([type="checkbox"]):not([type="range"]):not([type="file"]), textarea {
+      width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; background: #fff; color: var(--ink); font-size: 16px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input[type="range"] { width: 100%; min-height: 24px; padding: 0; border: 0; accent-color: var(--accent); }
+    input[type="file"] { width: 100%; min-height: 44px; padding: 7px; border: 1px dashed #BEB4A8; border-radius: 10px; background: #FCFBF9; color: var(--muted); font-size: .88rem; }
+    .segmented { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: 13px; background: #F3F0EB; }
+    .segmented button {
+      flex: 1; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 9px;
+      background: transparent; color: var(--muted); font-size: .88rem;
+    }
+    .segmented button[aria-pressed="true"] { background: #fff; color: var(--accent-dark); font-weight: 800; box-shadow: 0 2px 8px rgba(20,20,20,.08); }
+    .range-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .range-value { color: var(--accent-dark); font-weight: 850; font-variant-numeric: tabular-nums; }
+    .range-scale { display: flex; justify-content: space-between; color: #626762; font-size: .75rem; }
+    .swatch-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    .swatch {
+      display: flex; min-height: 48px; align-items: center; gap: 9px; padding: 7px 10px;
+      border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink);
+      text-align: left; font-size: .82rem;
+    }
+    .swatch[aria-pressed="true"] { border: 2px solid var(--accent); padding: 6px 9px; box-shadow: 0 0 0 2px rgba(143,91,56,.1); }
+    .swatch-chip { width: 27px; height: 27px; flex: 0 0 27px; border: 1px solid rgba(0,0,0,.18); border-radius: 8px; }
+    .checks { display: grid; gap: 11px; }
+    .check { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-size: .88rem; }
+    .check input { width: 18px; height: 18px; flex: 0 0 18px; min-height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+    .check strong { color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .drawing-panel { display: flex; flex-direction: column; gap: 13px; }
+    .drawing-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .drawing-top h3 { margin: 0; }
+    .drawing-top span { color: var(--muted); font-size: .77rem; }
+    .drawing { display: grid; min-height: 260px; place-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #F8F6F2; }
+    .drawing svg { width: 100%; height: auto; max-height: 310px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: .77rem; }
+    .legend i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--swatch-color,#C8BEB2); }
+    .price-box { margin-top: auto; padding: 19px; border-radius: 14px; background: #F5F0E9; }
+    .price-label { color: var(--muted); font-size: .82rem; }
+    .price { margin: 3px 0 12px; color: var(--accent-dark); font: clamp(2rem,4vw,2.8rem) var(--serif); font-variant-numeric: tabular-nums; }
+    .payment-row { display: flex; align-items: center; justify-content: space-between; gap: 13px; padding-top: 13px; border-top: 1px solid #DED4C8; }
+    .payment { font-weight: 850; font-variant-numeric: tabular-nums; }
+    .payment small { color: var(--muted); font-weight: 500; }
+    .payment-select { width: 122px; }
+    .fine-print { margin: 11px 0 0; color: var(--muted); font-size: .75rem; }
+    .calc-cta { width: 100%; margin-top: 14px; }
+    .compare-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+    .compare-panel { margin-top: 17px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .compare-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+    .compare-head h3 { margin: 0; font: 500 1.35rem var(--serif); }
+    .compare-empty { margin: 0; color: var(--muted); font-size: .88rem; }
+    .table-scroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+    .compare-table { width: 100%; min-width: 650px; border-collapse: collapse; font-size: .83rem; }
+    .compare-table th, .compare-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .compare-table th { background: #F8F6F2; color: var(--muted); font-size: .76rem; font-weight: 750; }
+    .compare-table tr:last-child td { border-bottom: 0; }
+    .compare-table td strong { color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+    .table-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    .table-btn { min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: .76rem; font-weight: 700; }
+    .table-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; counter-reset: step; }
+    .step { padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; counter-increment: step; }
+    .step::before { display: block; margin-bottom: 23px; color: var(--accent); content: "0" counter(step); font: 2rem var(--serif); }
+    .step p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    .request-section { background: #E9E1D6; }
+    .request-grid { display: grid; grid-template-columns: .76fr 1.24fr; align-items: start; gap: 45px; }
+    .request-copy p { color: var(--muted); }
+    .request-form { padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .form-grid .wide { grid-column: 1 / -1; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .hint { margin: 9px 0 0; color: var(--muted); font-size: .77rem; }
+    .photo-preview { display: none; margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: #FAF8F5; }
+    .photo-preview.visible { display: flex; align-items: center; gap: 13px; }
+    .photo-preview img { width: 104px; height: 82px; flex: 0 0 104px; border-radius: 8px; object-fit: cover; background: var(--soft); }
+    .photo-preview-info { flex: 1; overflow-wrap: anywhere; color: var(--muted); font-size: .8rem; }
+    .remove-photo { min-height: 44px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--accent-dark); font-size: .78rem; font-weight: 750; }
+    .success { display: none; margin-top: 17px; padding: 15px; border: 1px solid #B9C9B6; border-radius: 12px; background: #F1F6EF; color: #29452D; }
+    .success.show { display: block; }
+
+    .contacts-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
+    .contact-card { padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .contact-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .contact-line:last-child { border-bottom: 0; }
+    .contact-line span { color: var(--muted); font-size: .82rem; }
+    .contact-line strong { overflow-wrap: anywhere; }
+    .copy-btn {
+      min-height: 44px; padding: 8px 12px; border: 0; border-radius: 999px;
+      background: var(--soft); color: var(--accent-dark); font-size: .8rem; font-weight: 800;
+    }
+    .copy-btn:hover { background: #E5D8CA; }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .toast {
+      position: fixed; z-index: 50; bottom: 22px; left: 50%; transform: translate(-50%,20px);
+      max-width: calc(100% - 30px); padding: 11px 17px; border-radius: 999px;
+      background: #242725; color: #fff; opacity: 0; pointer-events: none;
+      transition: opacity .2s, transform .2s; font-size: .86rem; text-align: center;
+    }
+    .toast.show { transform: translate(-50%,0); opacity: 1; }
+
+    @media (max-width: 1050px) {
+      .nav { gap: 13px; }
+      .header-inner { gap: 14px; }
+      .catalog-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .hero-grid { gap: 25px; }
+    }
+    @media (max-width: 768px) {
+      .wrap { width: min(100% - 32px, 620px); }
+      .section { padding: 66px 0; }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .brand { font-size: .78rem; }
+      .brand span { font-size: .48rem; }
+      .nav {
+        display: none; position: absolute; top: 68px; right: 0; left: 0;
+        flex-direction: column; align-items: stretch; gap: 0; padding: 14px 22px 22px;
+        border-bottom: 1px solid var(--line); background: var(--bg);
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .header-actions { margin-left: auto; }
+      .header-actions > .btn { display: none; }
+      .city-select { max-width: 112px; padding: 8px 22px 8px 9px; font-size: .82rem; }
+      .burger { display: block; flex: 0 0 44px; }
+      .hero { padding: 49px 0 43px; }
+      .hero-grid, .calc-shell, .request-grid, .contacts-grid,
+      .catalog-grid, .stats, .steps-grid, .swatch-list, .form-grid { grid-template-columns: minmax(0,1fr); }
+      .form-grid .wide { grid-column: auto; }
+      .hero-art { min-height: 295px; }
+      .hero-art svg { max-height: 260px; }
+      .stats { gap: 5px; margin-top: 25px; }
+      .stat { padding: 12px 14px; }
+      .catalog-grid { gap: 12px; }
+      .product-visual { height: 150px; }
+      .product-content p { min-height: 0; }
+      .steps-grid { gap: 11px; }
+      .step { padding: 19px; }
+      .step::before { margin-bottom: 15px; }
+      .request-grid { gap: 24px; }
+      .panel, .request-form, .contact-card { padding: 20px; }
+      .drawing { min-height: 215px; }
+      .drawing svg { max-height: 250px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 28px); }
+      h1 { font-size: 2.5rem; }
+      .hero-actions .btn { width: 100%; }
+      .proof-row { gap: 12px; }
+      .swatch-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .form-grid { grid-template-columns: minmax(0,1fr); }
+      .form-grid .wide { grid-column: auto; }
+      .form-actions .btn { width: 100%; }
+      .payment-row { align-items: flex-start; flex-direction: column; }
+      .drawing-top { align-items: flex-start; flex-direction: column; }
+      .compare-panel { padding: 16px; }
+      .check { flex-wrap: wrap; }
+      .photo-preview.visible { align-items: flex-start; flex-wrap: wrap; }
+      .footer-inner { flex-direction: column; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Алфимов Мебель — на главную">АЛФИМОВ МЕБЕЛЬ<span>ИНДИВИДУАЛЬНЫЕ РЕШЕНИЯ</span></a>
+      <nav class="nav" id="mainNav" aria-label="Главная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#steps">Этапы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <select class="city-select" id="headerCity" aria-label="Выберите город">
+          <option>Орёл</option><option>Курск</option><option>Тула</option><option>Москва</option>
+        </select>
+        <a class="btn small" href="#request">3D-проект</a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Мебель по вашему пространству</div>
+            <h1>Кухни и корпусная мебель на заказ с 2009 года</h1>
+            <p>Создаём мебель под ключ — от бесплатного 3D-проекта и точного замера до доставки и сборки. Гарантия до 10 лет на фурнитуру и рассрочка до 18 месяцев.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#calculator">Рассчитать стоимость <span aria-hidden="true">↗</span></a>
+              <a class="btn secondary" href="tel:+79207136385">Позвонить</a>
+            </div>
+            <div class="proof-row">
+              <div class="rating"><span class="star" aria-hidden="true">★</span><strong>5,0</strong><span>· 129 отзывов</span></div>
+              <span><strong>С 2009 года</strong> · мебель на заказ</span>
+            </div>
+          </div>
+          <div class="hero-art">
+            <svg viewBox="0 0 560 390" role="img" aria-label="Иллюстрация современной кухни в древесных оттенках">
+              <defs>
+                <linearGradient id="heroWood" x2="1" y2="1"><stop stop-color="#C8A98D"/><stop offset="1" stop-color="#9B765B"/></linearGradient>
+                <linearGradient id="heroStone" x2="0" y2="1"><stop stop-color="#F9F7F2"/><stop offset="1" stop-color="#D9D3C9"/></linearGradient>
+              </defs>
+              <path d="M35 90L275 25l250 68v210L275 375 35 300z" fill="#D9D0C4"/>
+              <path d="M65 104l210-55 220 61-215 65z" fill="#F4F0E9"/>
+              <path d="M65 104v155l215 70V175z" fill="#E9E2D8"/>
+              <path d="M280 175l215-65v151l-215 68z" fill="#D0C3B4"/>
+              <path d="M65 250l215 70v22L65 272z" fill="url(#heroStone)"/>
+              <path d="M280 320l215-68v22l-215 68z" fill="#B8AA9A"/>
+              <path d="M78 122l192 60v115L78 237z" fill="url(#heroWood)"/>
+              <path d="M288 185l193-58v111l-193 62z" fill="#B89A80"/>
+              <path d="M78 237l192 60v35L78 270z" fill="#84634D"/>
+              <path d="M288 300l193-62v33l-193 61z" fill="#8C6A52"/>
+              <path d="M88 136l83 26v102l-83-27z" fill="#D8C2AD"/><path d="M178 164l83 26v102l-83-26z" fill="#D8C2AD"/>
+              <path d="M299 195l82-25v99l-82 25z" fill="#D7C2AE"/><path d="M389 168l82-25v99l-82 25z" fill="#D7C2AE"/>
+              <path d="M110 150l3 1v91l-3-1M201 179l3 1v91l-3-1M323 189l3-1v92l-3 1M414 162l3-1v92l-3 1" stroke="#8F5B38" stroke-width="2" opacity=".8"/>
+              <path d="M130 105l65-17 63 19-64 19z" fill="#D4C7B7"/><path d="M140 100l53-14 49 15-52 15z" fill="#AEB0A8"/>
+              <rect x="352" y="88" width="93" height="59" rx="3" fill="#F6F2EB" stroke="#B7A898" stroke-width="3"/>
+              <rect x="365" y="98" width="67" height="39" fill="#B9C0B9"/>
+            </svg>
+            <div class="art-note">Эстетика, продуманная до мелочей</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>2009</strong><span>год основания</span></div>
+          <div class="stat"><strong>5,0</strong><span>рейтинг · 129 отзывов</span></div>
+          <div class="stat"><strong>18 мес.</strong><span>рассрочка</span></div>
+          <div class="stat"><strong>10 лет</strong><span>гарантия на фурнитуру*</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Что создаём</div>
+          <h2>Мебель, которая подходит именно вам</h2>
+          <p>Изготавливаем по индивидуальным размерам, с учётом планировки, привычек и характера интерьера.</p>
+        </div>
+        <div class="catalog-grid">
+          <article class="product-card">
+            <div class="product-visual"><svg viewBox="0 0 180 100" aria-hidden="true"><rect x="12" y="20" width="156" height="65" rx="3" fill="#B89577"/><path d="M12 20h156v12H12z" fill="#E5DED3"/><path d="M63 32v53M116 32v53" stroke="#F0E7DD" stroke-width="3"/><path d="M12 85h156" stroke="#76563F" stroke-width="5"/></svg></div>
+            <div class="product-content"><h3>Кухни</h3><p>Эргономика, хранение и стиль в одном решении.</p><button class="btn small" type="button" data-product="Кухня">Посчитать</button></div>
+          </article>
+          <article class="product-card">
+            <div class="product-visual"><svg viewBox="0 0 180 100" aria-hidden="true"><rect x="35" y="7" width="110" height="86" fill="#C5B7A7"/><path d="M90 7v86" stroke="#F5F2EC" stroke-width="4"/><path d="M82 46h3M95 46h3" stroke="#8F5B38" stroke-width="4"/></svg></div>
+            <div class="product-content"><h3>Шкафы</h3><p>Встроенные и отдельно стоящие системы.</p><button class="btn small" type="button" data-product="Шкаф">Посчитать</button></div>
+          </article>
+          <article class="product-card">
+            <div class="product-visual"><svg viewBox="0 0 180 100" aria-hidden="true"><rect x="18" y="34" width="144" height="53" rx="2" fill="#B99A7F"/><rect x="28" y="12" width="124" height="22" fill="#E8E0D5"/><path d="M65 34v53M112 34v53" stroke="#E9DFD2" stroke-width="3"/></svg></div>
+            <div class="product-content"><h3>Прихожие</h3><p>Удобное место для верхней одежды и обуви.</p><button class="btn small" type="button" data-product="Прихожая">Посчитать</button></div>
+          </article>
+          <article class="product-card">
+            <div class="product-visual"><svg viewBox="0 0 180 100" aria-hidden="true"><path d="M20 15h140v72H20z" fill="#BDA58F"/><path d="M20 15h140v8H20z" fill="#E8E0D5"/><path d="M55 23v64M125 23v64" stroke="#F5F2EC" stroke-width="3"/><path d="M40 40h100" stroke="#8F5B38" stroke-width="2"/></svg></div>
+            <div class="product-content"><h3>Гардеробные</h3><p>Открытые системы и продуманное наполнение.</p><button class="btn small" type="button" data-product="Гардеробная">Посчитать</button></div>
+          </article>
+          <article class="product-card">
+            <div class="product-visual"><svg viewBox="0 0 180 100" aria-hidden="true"><rect x="15" y="12" width="150" height="56" fill="#D0C3B5"/><rect x="24" y="20" width="132" height="42" fill="#5C605D"/><rect x="9" y="70" width="162" height="14" fill="#A98465"/><path d="M38 84v8M142 84v8" stroke="#76563F" stroke-width="4"/></svg></div>
+            <div class="product-content"><h3>ТВ-зоны</h3><p>Центр гостиной с нишами и скрытым хранением.</p><button class="btn small" type="button" data-product="ТВ-зона">Посчитать</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calculator-section" id="calculator">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Предварительная оценка</div>
+          <h2>Рассчитайте стоимость вашей мебели</h2>
+          <p>Выберите конфигурацию и оттенок фасадов — чертёж и ориентировочная стоимость обновятся автоматически.</p>
+        </div>
+        <div class="calc-shell">
+          <div class="panel">
+            <h3>Параметры проекта</h3>
+            <div class="field">
+              <span class="field-label">Изделие</span>
+              <div class="segmented" id="productMode">
+                <button type="button" data-mode="kitchen" aria-pressed="true">Кухня</button>
+                <button type="button" data-mode="storage" aria-pressed="false">Система хранения</button>
+              </div>
+            </div>
+            <div id="kitchenFields">
+              <div class="field"><label for="kitchenShape">Форма кухни</label>
+                <select id="kitchenShape"><option value="straight">Прямая</option><option value="corner">Угловая</option><option value="u">П-образная</option></select>
+              </div>
+              <div class="field">
+                <div class="range-line"><label for="kitchenLength">Общая длина</label><output class="range-value" id="kitchenLengthOut">3,2 м</output></div>
+                <input id="kitchenLength" type="range" min="1.8" max="6.5" step=".1" value="3.2">
+                <div class="range-scale"><span>1,8 м</span><span>6,5 м</span></div>
+              </div>
+            </div>
+            <div id="storageFields" hidden>
+              <div class="field"><label for="storageType">Тип изделия</label>
+                <select id="storageType"><option>Шкаф</option><option>Гардеробная</option><option>Прихожая</option><option>ТВ-зона</option></select>
+              </div>
+              <div class="field">
+                <div class="range-line"><label for="storageWidth">Ширина</label><output class="range-value" id="storageWidthOut">2,4 м</output></div>
+                <input id="storageWidth" type="range" min="1.2" max="4.5" step=".1" value="2.4">
+                <div class="range-scale"><span>1,2 м</span><span>4,5 м</span></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Оттенок фасадов</span>
+              <div class="swatch-list" id="swatchList" aria-label="Палитра оттенков фасадов">
+                <button class="swatch" type="button" data-color="white" aria-pressed="true"><span class="swatch-chip" style="background:#EFECE6"></span>Тёплый белый</button>
+                <button class="swatch" type="button" data-color="cashmere" aria-pressed="false"><span class="swatch-chip" style="background:#C8BEB2"></span>Кашемир</button>
+                <button class="swatch" type="button" data-color="sage" aria-pressed="false"><span class="swatch-chip" style="background:#8D9B8E"></span>Шалфей</button>
+                <button class="swatch" type="button" data-color="walnut" aria-pressed="false"><span class="swatch-chip" style="background:#5A4334"></span>Тёмный орех</button>
+              </div>
+            </div>
+            <div class="field"><label for="facade">Материал фасадов</label>
+              <select id="facade">
+                <option value="basic">ЛДСП Egger / базовый</option>
+                <option value="pvc">МДФ в плёнке ПВХ</option>
+                <option value="enamel">МДФ эмаль</option>
+                <option value="veneer">Шпон / акрил</option>
+              </select>
+            </div>
+            <div class="field"><label for="hardware">Фурнитура</label>
+              <select id="hardware">
+                <option value="standard">Стандарт</option>
+                <option value="soft">Усиленная с доводчиками (гарантия до 10 лет)</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">Дополнительные опции</span>
+              <div class="checks">
+                <label class="check" id="stoneOption"><input type="checkbox" id="stone"><span>Столешница из искусственного камня <strong>+38 000 ₽</strong></span></label>
+                <label class="check"><input type="checkbox" id="light"><span>Встроенная подсветка <strong>+9 500 ₽</strong></span></label>
+                <label class="check"><input type="checkbox" id="delivery"><span>Доводка и подъём на этаж <strong>+6 000 ₽</strong></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel drawing-panel">
+            <div class="drawing-top"><h3>Эскиз и стоимость</h3><span>Схема условная, не в масштабе</span></div>
+            <div class="drawing"><svg id="planSvg" viewBox="0 0 560 280" role="img" aria-label="Динамический чертёж выбранной мебели"></svg></div>
+            <div class="legend"><span><i id="legendColor"></i>Фасады выбранного оттенка</span><span>↔ Размеры указаны в метрах</span></div>
+            <div class="price-box">
+              <div class="price-label">Ориентировочная стоимость</div>
+              <div class="price" id="totalPrice">— ₽</div>
+              <div class="payment-row">
+                <div><div class="price-label">Рассрочка без переплаты</div><div class="payment" id="monthlyPayment">— ₽ <small>/ месяц</small></div></div>
+                <div class="payment-select"><label for="months" class="price-label">Срок</label><select id="months"><option value="6">6 месяцев</option><option value="12" selected>12 месяцев</option><option value="18">18 месяцев</option></select></div>
+              </div>
+              <p class="fine-print">Ориентировочный демо-расчёт — точную смету и 3D-проект фиксирует дизайнер после замера.</p>
+              <button class="btn calc-cta" id="sendCalc" type="button">Заказать 3D-проект с этим расчётом ↗</button>
+              <div class="compare-actions">
+                <button class="btn secondary small" id="addCompare" type="button">＋ Добавить к сравнению</button>
+                <span class="hint" id="compareCount" aria-live="polite">0 из 3 вариантов</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="compare-panel" aria-labelledby="compareTitle">
+          <div class="compare-head"><h3 id="compareTitle">Сравнение вариантов</h3><span class="hint">Можно сохранить до трёх конфигураций</span></div>
+          <p class="compare-empty" id="compareEmpty">Добавьте первый вариант, чтобы сравнить стоимость и параметры разных решений.</p>
+          <div class="table-scroll" id="compareTableWrap" hidden>
+            <table class="compare-table">
+              <thead><tr><th>Вариант</th><th>Параметры</th><th>Фасады / фурнитура / опции</th><th>Стоимость</th><th>Разница с первым</th><th>Действия</th></tr></thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="steps">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Просто и прозрачно</div><h2>От идеи до готового интерьера</h2><p>Сопровождаем проект на каждом этапе и согласовываем ключевые решения до производства.</p></div>
+        <div class="steps-grid">
+          <article class="step"><h3>Заявка и обсуждение</h3><p>Уточняем задачу, пожелания, стиль и ориентир по бюджету.</p></article>
+          <article class="step"><h3>Замер и 3D-проект</h3><p>Снимаем размеры и согласовываем визуализацию будущей мебели.</p></article>
+          <article class="step"><h3>Производство</h3><p>Изготавливаем мебель по утверждённому проекту и спецификации.</p></article>
+          <article class="step"><h3>Доставка и сборка</h3><p>Привозим, устанавливаем и проверяем готовый результат.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section request-section" id="request">
+      <div class="wrap request-grid">
+        <div class="request-copy">
+          <div class="eyebrow">Следующий шаг</div>
+          <h2>Обсудим ваш проект?</h2>
+          <p>Оставьте контакты — дизайнер сможет уточнить детали и помочь перейти от предварительного расчёта к точному проекту.</p>
+          <p><strong>Бесплатный 3D-проект</strong><br>Город, параметры, оттенок и сумма автоматически попадут в заявку.</p>
+        </div>
+        <form class="request-form" id="requestForm" novalidate>
+          <h3>Заявка на 3D-проект</h3>
+          <div class="form-grid">
+            <div><label class="field-label" for="clientName">Ваше имя</label><input id="clientName" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div>
+            <div><label class="field-label" for="clientPhone">Телефон</label><input id="clientPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+            <div class="wide"><label class="field-label" for="formCity">Город</label>
+              <select id="formCity" name="city"><option>Орёл</option><option>Курск</option><option>Тула</option><option>Москва</option></select>
+            </div>
+            <div class="wide"><label class="field-label" for="projectDetails">Параметры проекта / расчёт</label><textarea id="projectDetails" name="details" rows="6" placeholder="Опишите, какая мебель вам нужна..."></textarea></div>
+            <div class="wide">
+              <label class="field-label" for="roomPhoto">Фото комнаты или стены (необязательно)</label>
+              <input id="roomPhoto" type="file" accept="image/*">
+              <p class="hint">Изображение только показывается в этом браузере и не отправляется на сервер.</p>
+              <div class="photo-preview" id="photoPreview">
+                <img id="photoImage" alt="Предпросмотр выбранного фото">
+                <div class="photo-preview-info" id="photoName"></div>
+                <button class="remove-photo" type="button" id="removePhoto">Убрать фото</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Отправить заявку</button>
+            <button class="btn secondary" type="button" id="copyVk">Скопировать расчёт для ВК</button>
+          </div>
+          <p class="hint">Демо-форма: данные не отправляются на сервер. После проверки появится подтверждение, а расчёт можно скопировать и самостоятельно отправить в ВКонтакте или обсудить по телефону.</p>
+          <div class="success" id="successBox" role="status" aria-live="polite"><strong>Заявка подготовлена!</strong><br>Это демонстрация работы формы: серверная отправка не подключена. Скопируйте параметры и свяжитесь с нами по телефону или ВКонтакте.</div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Будем на связи</div><h2>Контакты и география работы</h2><p>Работаем в Орле, Курске, Туле и Москве.</p></div>
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <h3>Алфимов Мебель</h3>
+            <div class="contact-line">
+              <div><span>Офис</span><br><strong>г. Орёл, ул. Сурена Шаумяна, 30</strong></div>
+              <button class="copy-btn" id="copyAddress" type="button">Копировать</button>
+            </div>
+            <div class="contact-line">
+              <div><span>Телефон</span><br><strong><a href="tel:+79207136385">+7 (920) 713-63-85</a></strong></div>
+              <a class="copy-btn" href="tel:+79207136385">Позвонить</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <h3>Города выезда</h3>
+            <div class="contact-line"><div><span>Работаем в городах</span><br><strong>Орёл · Курск · Тула · Москва</strong></div></div>
+            <div class="contact-line">
+              <div><span>Сообщество</span><br><strong>ВКонтакте</strong></div>
+              <a class="copy-btn" href="https://vk.ru" target="_blank" rel="noopener noreferrer">Открыть VK ↗</a>
+            </div>
+            <p class="hint">Условия выезда и замера уточняйте по телефону.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Алфимов Мебель</span>
+      <span>Концепт-сайт для демонстрации</span>
+      <span>Мебель на заказ с 2009 года</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script>
+    /* Все ставки, коэффициенты, дополнительные опции и оттенки — в одном объекте. */
+    const ALFIMOV_PRICING = {
+      kitchenRatePerMeter: 42000,
+      storageRatePerMeter: 28500,
+      facadeMultipliers: { basic: 1.0, pvc: 1.22, enamel: 1.48, veneer: 1.65 },
+      hardwareMultipliers: { standard: 1.0, soft: 1.16 },
+      extras: { stone: 38000, light: 9500, delivery: 6000 },
+      colors: {
+        white: { name: "Тёплый белый", hex: "#EFECE6", stroke: "#A9A39A" },
+        cashmere: { name: "Кашемир", hex: "#C8BEB2", stroke: "#8C8175" },
+        sage: { name: "Шалфей", hex: "#8D9B8E", stroke: "#526457" },
+        walnut: { name: "Тёмный орех", hex: "#5A4334", stroke: "#34251D" }
+      }
+    };
+
+    (() => {
+      "use strict";
+
+      const $ = id => document.getElementById(id);
+      const cities = ["Орёл", "Курск", "Тула", "Москва"];
+      const state = { mode: "kitchen", product: "Кухня", color: "white", total: 0 };
+      const comparisons = [];
+      const money = value => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(Math.round(value)) + " ₽";
+      const decimal = value => Number(value).toLocaleString("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const colorInfo = () => ALFIMOV_PRICING.colors[state.color];
+
+      function showToast(message) {
+        $("toast").textContent = message || "Скопировано";
+        $("toast").classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => $("toast").classList.remove("show"), 2300);
+      }
+
+      function syncCity(city) {
+        const safeCity = cities.includes(city) ? city : "Орёл";
+        $("headerCity").value = safeCity;
+        $("formCity").value = safeCity;
+        try { localStorage.setItem("alfimov-city", safeCity); } catch (error) { /* Хранилище может быть недоступно в приватном режиме. */ }
+      }
+
+      try {
+        const savedCity = localStorage.getItem("alfimov-city");
+        syncCity(cities.includes(savedCity) ? savedCity : "Орёл");
+      } catch (error) {
+        syncCity("Орёл");
+      }
+      $("headerCity").addEventListener("change", event => syncCity(event.target.value));
+      $("formCity").addEventListener("change", event => syncCity(event.target.value));
+
+      $("burger").addEventListener("click", () => {
+        const isOpen = $("mainNav").classList.toggle("open");
+        $("burger").setAttribute("aria-expanded", String(isOpen));
+        $("burger").setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+        $("burger").textContent = isOpen ? "×" : "☰";
+      });
+      document.querySelectorAll("#mainNav a").forEach(link => link.addEventListener("click", () => {
+        $("mainNav").classList.remove("open");
+        $("burger").setAttribute("aria-expanded", "false");
+        $("burger").setAttribute("aria-label", "Открыть меню");
+        $("burger").textContent = "☰";
+      }));
+
+      function setMode(mode, productName) {
+        state.mode = mode;
+        if (productName) state.product = productName;
+        $("kitchenFields").hidden = mode !== "kitchen";
+        $("storageFields").hidden = mode !== "storage";
+        document.querySelectorAll("#productMode button").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+        });
+        $("stoneOption").style.opacity = mode === "kitchen" ? "1" : ".5";
+        $("stone").disabled = mode !== "kitchen";
+        if (mode !== "kitchen") $("stone").checked = false;
+        recalculate();
+      }
+
+      document.querySelectorAll("#productMode button").forEach(button => {
+        button.addEventListener("click", () => {
+          setMode(button.dataset.mode, button.dataset.mode === "kitchen" ? "Кухня" : $("storageType").value);
+        });
+      });
+
+      document.querySelectorAll("[data-product]").forEach(button => {
+        button.addEventListener("click", () => {
+          const product = button.dataset.product;
+          if (product === "Кухня") {
+            setMode("kitchen", "Кухня");
+          } else {
+            $("storageType").value = product;
+            setMode("storage", product);
+          }
+          $("calculator").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.querySelectorAll("[data-color]").forEach(button => {
+        button.addEventListener("click", () => {
+          if (!ALFIMOV_PRICING.colors[button.dataset.color]) return;
+          state.color = button.dataset.color;
+          document.querySelectorAll("[data-color]").forEach(swatch => {
+            swatch.setAttribute("aria-pressed", String(swatch.dataset.color === state.color));
+          });
+          recalculate();
+        });
+      });
+
+      function drawPlan() {
+        const svg = $("planSvg");
+        const selected = colorInfo();
+        const fill = selected.hex;
+        const stroke = selected.stroke;
+        const bronze = "#B88C6C";
+        const guide = "#8F5B38";
+        let drawing = "";
+
+        if (state.mode === "kitchen") {
+          const shape = $("kitchenShape").value;
+          const length = Number($("kitchenLength").value);
+          const width = Math.min(420, Math.max(175, length * 65));
+          const x = (560 - width) / 2;
+          const y = 116;
+          const depth = 60;
+
+          if (shape === "straight") {
+            const count = Math.max(2, Math.round(length / .65));
+            const doors = Array.from({ length: count - 1 }, (_, index) => {
+              const px = x + (index + 1) * width / count;
+              return `<path d="M${px} ${y + 3}v${depth - 6}" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="2"/>`;
+            }).join("");
+            drawing = `
+              <rect x="${x}" y="${y}" width="${width}" height="${depth}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+              ${doors}
+              <rect x="${x + width * .16}" y="${y + 10}" width="${width * .2}" height="${depth - 20}" rx="4" fill="none" stroke="${stroke}" stroke-width="1.4" opacity=".75"/>
+              <circle cx="${x + width * .76}" cy="${y + 30}" r="15" fill="none" stroke="${stroke}" stroke-width="2"/>
+              <path d="M${x} ${y - 18}v-10M${x + width} ${y - 18}v-10M${x} ${y - 23}h${width}" stroke="${guide}" stroke-width="1.5" fill="none"/>
+              <text x="280" y="${y - 34}" text-anchor="middle" fill="${guide}" font-size="13" font-weight="700">${decimal(length)} м</text>
+            `;
+          } else if (shape === "corner") {
+            const arm = Math.min(285, Math.max(155, width * .68));
+            const left = (560 - arm) / 2;
+            const top = 60;
+            drawing = `
+              <path d="M${left} ${top}h${arm}v${depth}h${-arm + depth}v${depth * 1.18}h${-depth}v${-depth * 1.18}h${depth}v${-depth}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M${left + arm * .45} ${top + 4}v${depth - 8}M${left + depth + 6} ${top + depth + 7}h${arm - depth - 12}" stroke="#FFFFFF" stroke-width="2" opacity=".95"/>
+              <path d="M${left} ${top - 19}v-9M${left + arm} ${top - 19}v-9M${left} ${top - 24}h${arm}" stroke="${guide}" stroke-width="1.5" fill="none"/>
+              <text x="280" y="${top - 35}" text-anchor="middle" fill="${guide}" font-size="13" font-weight="700">${decimal(length)} м общая длина</text>
+              <circle cx="${left + arm - 31}" cy="${top + 31}" r="13" fill="none" stroke="${stroke}" stroke-width="2"/>
+            `;
+          } else {
+            const arm = Math.min(245, Math.max(145, width * .55));
+            const left = (560 - arm) / 2;
+            const top = 54;
+            drawing = `
+              <path d="M${left} ${top}h${arm}v${depth}h${-depth}v${depth * 1.1}h${-depth}v${-depth * 1.1}h${-arm + depth * 2}v${-depth * 1.1}h${-depth}v${depth * 1.1}h${-depth}z" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M${left + arm * .42} ${top + 4}v${depth - 8}M${left + depth + 4} ${top + depth + 8}h${arm - 2 * depth - 8}M${left + arm - depth - 4} ${top + depth + 8}v${depth - 16}" stroke="#FFFFFF" stroke-width="2" opacity=".95"/>
+              <path d="M${left} ${top - 18}v-8M${left + arm} ${top - 18}v-8M${left} ${top - 23}h${arm}" stroke="${guide}" stroke-width="1.5" fill="none"/>
+              <text x="280" y="${top - 34}" text-anchor="middle" fill="${guide}" font-size="13" font-weight="700">${decimal(length)} м общая длина</text>
+              <circle cx="${left + arm / 2}" cy="${top + 31}" r="12" fill="none" stroke="${stroke}" stroke-width="2"/>
+            `;
+          }
+        } else {
+          const widthMeters = Number($("storageWidth").value);
+          const width = Math.min(430, Math.max(165, widthMeters * 94));
+          const x = (560 - width) / 2;
+          const y = 54;
+          const count = Math.max(2, Math.round(widthMeters / .65));
+          const partitions = Array.from({ length: count - 1 }, (_, index) => {
+            const px = x + (index + 1) * width / count;
+            return `<path d="M${px} ${y + 4}v128" stroke="#FFFFFF" stroke-width="2" opacity=".95"/>`;
+          }).join("");
+          const label = $("storageType").value;
+          drawing = `
+            <text x="280" y="30" text-anchor="middle" fill="#5D625F" font-size="13" font-weight="700">${label}</text>
+            <rect x="${x}" y="${y}" width="${width}" height="136" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+            ${partitions}
+            <path d="M${x + 12} ${y + 12}h${width / count - 24}M${x + width / count + 12} ${y + 12}h${width / count - 24}" stroke="${stroke}" stroke-width="1.3" opacity=".65"/>
+            <path d="M${x + width * .25} ${y + 45}v64M${x + width * .75} ${y + 45}v64" stroke="${stroke}" stroke-width="1.5" opacity=".65"/>
+            <path d="M${x} 208h${width}M${x} 202v12M${x + width} 202v12" stroke="${guide}" stroke-width="1.5" fill="none"/>
+            <text x="280" y="233" text-anchor="middle" fill="${guide}" font-size="14" font-weight="700">${decimal(widthMeters)} м</text>
+          `;
+        }
+
+        svg.innerHTML = `
+          <rect x="8" y="8" width="544" height="264" rx="10" fill="none" stroke="#E2DDD3" stroke-dasharray="4 5"/>
+          ${drawing}
+          <text x="280" y="260" text-anchor="middle" fill="#727772" font-size="10">Эскиз для предварительной оценки</text>
+        `;
+        $("legendColor").style.setProperty("--swatch-color", fill);
+      }
+
+      function recalculate() {
+        const facadeFactor = ALFIMOV_PRICING.facadeMultipliers[$("facade").value];
+        const hardwareFactor = ALFIMOV_PRICING.hardwareMultipliers[$("hardware").value];
+        let base = 0;
+
+        if (state.mode === "kitchen") {
+          const length = Number($("kitchenLength").value);
+          $("kitchenLengthOut").textContent = decimal(length) + " м";
+          const shape = $("kitchenShape").value;
+          const shapeFactor = shape === "straight" ? 1 : (shape === "corner" ? 1.28 : 1.48);
+          base = length * ALFIMOV_PRICING.kitchenRatePerMeter * shapeFactor;
+          state.product = "Кухня";
+        } else {
+          const width = Number($("storageWidth").value);
+          $("storageWidthOut").textContent = decimal(width) + " м";
+          base = width * ALFIMOV_PRICING.storageRatePerMeter;
+          state.product = $("storageType").value;
+        }
+
+        let extras = 0;
+        if (state.mode === "kitchen" && $("stone").checked) extras += ALFIMOV_PRICING.extras.stone;
+        if ($("light").checked) extras += ALFIMOV_PRICING.extras.light;
+        if ($("delivery").checked) extras += ALFIMOV_PRICING.extras.delivery;
+
+        state.total = Math.round(base * facadeFactor * hardwareFactor + extras);
+        $("totalPrice").textContent = money(state.total);
+        $("monthlyPayment").innerHTML = `${money(state.total / Number($("months").value))} <small>/ месяц</small>`;
+        drawPlan();
+      }
+
+      [
+        "kitchenShape", "kitchenLength", "storageType", "storageWidth",
+        "facade", "hardware", "stone", "light", "delivery", "months"
+      ].forEach(id => $(id).addEventListener("input", recalculate));
+
+      function buildSummary() {
+        const dimensionText = state.mode === "kitchen"
+          ? `Форма: ${{ straight: "прямая", corner: "угловая", u: "П-образная" }[$("kitchenShape").value]}; общая длина: ${decimal($("kitchenLength").value)} м`
+          : `Тип: ${$("storageType").value}; ширина: ${decimal($("storageWidth").value)} м`;
+        const facadeText = $("facade").selectedOptions[0].textContent;
+        const hardwareText = $("hardware").selectedOptions[0].textContent;
+        const extras = [];
+        if ($("stone").checked && state.mode === "kitchen") extras.push("столешница из искусственного камня");
+        if ($("light").checked) extras.push("встроенная подсветка");
+        if ($("delivery").checked) extras.push("доводка и подъём на этаж");
+
+        return [
+          "Алфимов Мебель — заявка на 3D-проект",
+          `Город: ${$("formCity").value}`,
+          `Изделие: ${state.product}`,
+          dimensionText,
+          `Оттенок фасадов: ${colorInfo().name} (${colorInfo().hex})`,
+          `Материал фасадов: ${facadeText}`,
+          `Фурнитура: ${hardwareText}`,
+          `Дополнительно: ${extras.length ? extras.join(", ") : "не выбрано"}`,
+          `Ориентировочная стоимость: ${money(state.total)}`,
+          `Рассрочка ${$("months").value} мес.: ${money(state.total / Number($("months").value))} / мес.`
+        ].join("\n");
+      }
+
+      function readCurrentConfiguration() {
+        return {
+          mode: state.mode,
+          product: state.product,
+          shape: $("kitchenShape").value,
+          kitchenLength: Number($("kitchenLength").value),
+          storageType: $("storageType").value,
+          storageWidth: Number($("storageWidth").value),
+          color: state.color,
+          facade: $("facade").value,
+          hardware: $("hardware").value,
+          stone: $("stone").checked,
+          light: $("light").checked,
+          delivery: $("delivery").checked,
+          months: $("months").value,
+          total: state.total
+        };
+      }
+
+      function configurationDetails(item) {
+        const dimensions = item.mode === "kitchen"
+          ? `${({ straight: "Прямая", corner: "Угловая", u: "П-образная" })[item.shape]} · ${decimal(item.kitchenLength)} м`
+          : `${item.storageType} · ${decimal(item.storageWidth)} м`;
+        const color = ALFIMOV_PRICING.colors[item.color];
+        const facadeNames = {
+          basic: "ЛДСП Egger / базовый",
+          pvc: "МДФ в плёнке ПВХ",
+          enamel: "МДФ эмаль",
+          veneer: "Шпон / акрил"
+        };
+        const hardwareNames = { standard: "Стандарт", soft: "Усиленная с доводчиками" };
+        const extras = [];
+        if (item.stone) extras.push("камень");
+        if (item.light) extras.push("подсветка");
+        if (item.delivery) extras.push("доводка и подъём");
+        return {
+          product: item.product,
+          dimensions,
+          finish: `${color.name} · ${facadeNames[item.facade]}; ${hardwareNames[item.hardware]}; ${extras.length ? extras.join(", ") : "без доп. опций"}`,
+          hardware: hardwareNames[item.hardware],
+          price: item.total
+        };
+      }
+
+      function renderComparisons() {
+        const body = $("compareBody");
+        body.replaceChildren();
+        $("compareEmpty").hidden = comparisons.length > 0;
+        $("compareTableWrap").hidden = comparisons.length === 0;
+        $("compareCount").textContent = `${comparisons.length} из 3 вариантов`;
+        $("addCompare").disabled = comparisons.length >= 3;
+
+        comparisons.forEach((item, index) => {
+          const detail = configurationDetails(item);
+          const difference = item.total - comparisons[0].total;
+          const differenceText = index === 0 ? "Базовый вариант" : `${difference > 0 ? "+" : difference < 0 ? "−" : ""}${money(Math.abs(difference))}`;
+          const row = document.createElement("tr");
+
+          const cells = [
+            detail.product,
+            detail.dimensions,
+            `${detail.finish}; ${detail.hardware}`,
+            money(detail.price),
+            differenceText
+          ];
+          cells.forEach((content, cellIndex) => {
+            const cell = document.createElement("td");
+            if (cellIndex === 3) {
+              const strong = document.createElement("strong");
+              strong.textContent = content;
+              cell.appendChild(strong);
+            } else {
+              cell.textContent = content;
+            }
+            row.appendChild(cell);
+          });
+
+          const actionCell = document.createElement("td");
+          const actions = document.createElement("div");
+          actions.className = "table-buttons";
+
+          const loadButton = document.createElement("button");
+          loadButton.type = "button";
+          loadButton.className = "table-btn";
+          loadButton.textContent = "Загрузить";
+          loadButton.setAttribute("aria-label", `Загрузить вариант ${index + 1} в калькулятор`);
+          loadButton.addEventListener("click", () => loadConfiguration(index));
+
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "table-btn";
+          deleteButton.textContent = "Удалить";
+          deleteButton.setAttribute("aria-label", `Удалить вариант ${index + 1}`);
+          deleteButton.addEventListener("click", () => {
+            comparisons.splice(index, 1);
+            renderComparisons();
+          });
+
+          actions.append(loadButton, deleteButton);
+          actionCell.appendChild(actions);
+          row.appendChild(actionCell);
+          body.appendChild(row);
+        });
+      }
+
+      function loadConfiguration(index) {
+        const item = comparisons[index];
+        if (!item) return;
+        $("kitchenShape").value = item.shape;
+        $("kitchenLength").value = String(item.kitchenLength);
+        $("storageType").value = item.storageType;
+        $("storageWidth").value = String(item.storageWidth);
+        $("facade").value = item.facade;
+        $("hardware").value = item.hardware;
+        $("stone").checked = item.stone;
+        $("light").checked = item.light;
+        $("delivery").checked = item.delivery;
+        $("months").value = item.months;
+        state.color = item.color;
+        document.querySelectorAll("[data-color]").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.color === state.color));
+        });
+        setMode(item.mode, item.product);
+        showToast("Вариант загружен в калькулятор");
+        $("calculator").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      $("addCompare").addEventListener("click", () => {
+        if (comparisons.length >= 3) {
+          showToast("Можно сравнить не более трёх вариантов");
+          return;
+        }
+        comparisons.push(readCurrentConfiguration());
+        renderComparisons();
+        showToast("Вариант добавлен к сравнению");
+      });
+
+      $("sendCalc").addEventListener("click", () => {
+        syncCity($("headerCity").value);
+        $("projectDetails").value = buildSummary();
+        $("request").scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => $("clientName").focus({ preventScroll: true }), 450);
+      });
+
+      function isValidPhone(value) {
+        const digits = value.replace(/\D/g, "");
+        return digits.length >= 10 && digits.length <= 11;
+      }
+
+      $("clientPhone").addEventListener("input", event => {
+        let digits = event.target.value.replace(/\D/g, "");
+        if (digits.startsWith("8")) digits = "7" + digits.slice(1);
+        if (digits.startsWith("7")) digits = digits.slice(1);
+        digits = digits.slice(0, 10);
+        let formatted = "+7";
+        if (digits.length) formatted += " (" + digits.slice(0, 3);
+        if (digits.length >= 3) formatted += ")";
+        if (digits.length > 3) formatted += " " + digits.slice(3, 6);
+        if (digits.length > 6) formatted += "-" + digits.slice(6, 8);
+        if (digits.length > 8) formatted += "-" + digits.slice(8, 10);
+        event.target.value = formatted;
+      });
+
+      $("requestForm").addEventListener("submit", event => {
+        event.preventDefault();
+        $("successBox").classList.remove("show");
+        const name = $("clientName").value.trim();
+        const phone = $("clientPhone").value.trim();
+
+        if (!name) {
+          $("clientName").setCustomValidity("Введите ваше имя");
+          $("clientName").reportValidity();
+          $("clientName").setCustomValidity("");
+          return;
+        }
+        if (!isValidPhone(phone)) {
+          $("clientPhone").setCustomValidity("Введите корректный номер телефона");
+          $("clientPhone").reportValidity();
+          $("clientPhone").setCustomValidity("");
+          return;
+        }
+        if (!$("projectDetails").value.trim()) $("projectDetails").value = buildSummary();
+        $("successBox").classList.add("show");
+        $("successBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      async function copyText(text, fallbackTarget) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            throw new Error("Clipboard API is not available");
+          }
+          return true;
+        } catch (error) {
+          if (fallbackTarget) {
+            fallbackTarget.value = text;
+            fallbackTarget.focus();
+            fallbackTarget.select();
+          } else {
+            const temporary = document.createElement("textarea");
+            temporary.value = text;
+            temporary.setAttribute("readonly", "");
+            temporary.style.position = "fixed";
+            temporary.style.opacity = "0";
+            document.body.appendChild(temporary);
+            temporary.select();
+            let copied = false;
+            try { copied = document.execCommand("copy"); } catch (copyError) { /* Браузер мог запретить копирование. */ }
+            temporary.remove();
+            return copied;
+          }
+          return false;
+        }
+      }
+
+      $("copyVk").addEventListener("click", async () => {
+        const formDetails = [
+          buildSummary(),
+          `Имя: ${$("clientName").value.trim() || "не указано"}`,
+          `Телефон: ${$("clientPhone").value.trim() || "не указан"}`
+        ].join("\n");
+        const copied = await copyText(formDetails, $("projectDetails"));
+        showToast(copied ? "Расчёт скопирован для ВК" : "Текст выделен — скопируйте его вручную");
+      });
+
+      $("copyAddress").addEventListener("click", async () => {
+        const copied = await copyText("г. Орёл, ул. Сурена Шаумяна, 30");
+        showToast(copied ? "Скопировано" : "Адрес выделен для копирования");
+      });
+
+      let currentPhotoData = "";
+      $("roomPhoto").addEventListener("change", event => {
+        const file = event.target.files && event.target.files[0];
+        $("photoPreview").classList.remove("visible");
+        currentPhotoData = "";
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          event.target.value = "";
+          showToast("Выберите файл изображения");
+          return;
+        }
+        if (file.size > 8 * 1024 * 1024) {
+          event.target.value = "";
+          showToast("Размер изображения должен быть не больше 8 МБ");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result !== "string") {
+            showToast("Не удалось прочитать изображение");
+            return;
+          }
+          currentPhotoData = reader.result;
+          $("photoImage").src = reader.result;
+          $("photoName").textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} МБ`;
+          $("photoPreview").classList.add("visible");
+        };
+        reader.onerror = () => showToast("Не удалось прочитать изображение");
+        reader.readAsDataURL(file);
+      });
+
+      $("removePhoto").addEventListener("click", () => {
+        $("roomPhoto").value = "";
+        $("photoImage").removeAttribute("src");
+        $("photoName").textContent = "";
+        $("photoPreview").classList.remove("visible");
+        currentPhotoData = "";
+        showToast("Фото убрано");
+      });
+
+      $("year").textContent = new Date().getFullYear();
+      renderComparisons();
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
